@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ScamDrill selftest</title></head>
+<body>
+<iframe id="app" src="../index.html" style="width:390px;height:844px;border:0"></iframe>
+<pre id="out">RUNNING</pre>
+<script>
+const results=[];let pass=0,fail=0;
+function ok(c,n){if(c){pass++;results.push('PASS '+n);}else{fail++;results.push('FAIL '+n);}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){
+  const fr=document.getElementById('app');
+  await new Promise(r=>{fr.onload=r;});
+  await sleep(600);
+  const d=fr.contentDocument,w=fr.contentWindow;
+  const q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)];
+  ok(q('h1')&&q('h1').textContent.length>2,'home h1 renders');
+  ok(qa('.drill-card').length>=3,'recommended drill cards');
+  ok(d.body.textContent.includes('演練'),'drill banner visible');
+  ok(d.documentElement.scrollWidth<=w.innerWidth+1,'no horizontal overflow 390px home');
+  // start drill via start button
+  q('#startBtn').click();await sleep(200);
+  ok(q('.msg-card'),'scenario message card');
+  ok(qa('[data-choice]').length===3,'3 choices step1');
+  ok(d.body.textContent.includes('演練'),'drill tag in scenario');
+  // pick safest answer (index from data)
+  const sc=w.SCENARIOS.find(s=>s.rec);
+  qa('[data-choice]')[sc.t['zh-Hant'].steps[0].ans].click();await sleep(200);
+  ok(q('.feedback.good'),'good feedback on safest choice');
+  q('#nextStepBtn').click();await sleep(200);
+  // pick a wrong answer -> gentle feedback, no shame words
+  const wrong=(sc.t['zh-Hant'].steps[1].ans+1)%3;
+  qa('[data-choice]')[wrong].click();await sleep(200);
+  ok(q('.feedback.gentle'),'gentle feedback on wrong choice');
+  ok(q('.safe-box'),'safe way shown');
+  q('#finishBtn').click();await sleep(200);
+  ok(d.body.textContent.includes('🎉'),'result view');
+  ok(JSON.parse(w.localStorage.getItem('scamdrill-hk-v1')).done[sc.id],'progress saved locally');
+  // language switching
+  qa('[data-lang]').find(b=>b.dataset.lang==='en').click();await sleep(200);
+  ok(d.body.textContent.includes('Practice'),'EN UI after switch');
+  qa('[data-lang]').find(b=>b.dataset.lang==='zh-Hans').click();await sleep(200);
+  ok(d.body.textContent.includes('演练'),'zh-Hans UI after switch');
+  qa('[data-lang]').find(b=>b.dataset.lang==='zh-Hant').click();await sleep(200);
+  // advanced mode + stats
+  qa('[data-mode]').find(b=>b.dataset.mode==='advanced').click();await sleep(200);
+  qa('.tabbar button').find(b=>b.dataset.view==='drills').click();await sleep(200);
+  ok(qa('[data-filter]').length>=8,'advanced category filters');
+  ok(qa('.drill-card').length===18,'all 18 drills listed');
+  qa('.tabbar button').find(b=>b.dataset.view==='settings').click();await sleep(200);
+  ok(q('#advBlock'),'advanced facilitator block in settings');
+  ok(q('table.stats'),'category stats table');
+  ok(q('#checklistCard'),'printable checklist');
+  // font xl + contrast
+  qa('[data-setfont]').find(b=>b.dataset.setfont==='xl').click();await sleep(150);
+  ok(d.body.classList.contains('font-xl'),'font xl applied');
+  q('#contrastBtn').click();await sleep(150);
+  ok(d.body.classList.contains('contrast'),'contrast applied');
+  // help view official numbers
+  qa('.tabbar button').find(b=>b.dataset.view==='help').click();await sleep(200);
+  ok(d.body.textContent.includes('18222')&&d.body.textContent.includes('999'),'help numbers');
+  // widths overflow
+  for(const width of [390,820,1280]){
+    fr.style.width=width+'px';await sleep(250);
+    ok(d.documentElement.scrollWidth<=width+1,'no overflow at '+width+'px (scrollWidth='+d.documentElement.scrollWidth+')');
+  }
+  // touch targets: tab bar buttons >= 48px tall
+  const tb=qa('.tabbar button')[0].getBoundingClientRect();
+  ok(tb.height>=48,'tab touch target >=48px ('+Math.round(tb.height)+')');
+  document.getElementById('out').textContent=results.join('\n')+'\nSELFTEST DONE pass='+pass+' fail='+fail;
+  document.title='SELFTEST pass='+pass+' fail='+fail;
+}
+run().catch(e=>{document.getElementById('out').textContent='SELFTEST ERROR '+e.message+'\n'+results.join('\n');});
+</script>
+</body></html>
