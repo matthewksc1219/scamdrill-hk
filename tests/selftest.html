@@ -45,7 +45,7 @@ async function run(){
   qa('[data-mode]').find(b=>b.dataset.mode==='advanced').click();await sleep(200);
   qa('.tabbar button').find(b=>b.dataset.view==='drills').click();await sleep(200);
   ok(qa('[data-filter]').length>=8,'advanced category filters');
-  ok(qa('.drill-card').length===18,'all 18 drills listed');
+  ok(qa('.drill-card').length===21,'all 21 drills listed');
   qa('.tabbar button').find(b=>b.dataset.view==='settings').click();await sleep(200);
   ok(q('#advBlock'),'advanced facilitator block in settings');
   ok(q('table.stats'),'category stats table');

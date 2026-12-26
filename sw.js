@@ -1,4 +1,4 @@
-const CACHE = 'scamdrill-hk-v1.0.0';
+const CACHE = 'scamdrill-hk-v1.1.0';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'version.json',
   'assets/app.css', 'assets/i18n.js', 'assets/scenarios.js', 'assets/app.js',
   'assets/icon.svg', 'assets/icon-180.png', 'assets/icon-192.png',

@@ -81,6 +81,17 @@ window.I18N = {
   updateAvail:"有新版本 {v} 可以更新。", updateNow:"更新", updateLater:"稍後 7 日", updateSkip:"跳過呢個版本",
   catFamily:"假冒家人", catBank:"銀行／支付", catGov:"假冒政府", catInvest:"投資",
   catShop:"網購／退款", catAI:"AI 假冒", catDelivery:"速遞／客服", catPrize:"獎品／慈善", catJob:"兼職／招聘", catRomance:"交友",
+  familyCardTitle:"家人約定卡（暗號＋兩通電話規則）",
+  familyCardLead:"同家人面對面約定，唔好喺訊息打暗號出嚟。呢個程式唔會儲存你哋嘅暗號——寫低規則就夠，暗號記喺心入面。",
+  familyRule1:"暗號：有人自稱家人急住要錢，先問暗號；答唔出，收線，再用舊號碼打返俾本人。",
+  familyRule2:"兩通電話規則：邊個主動搵我、要我俾錢，我都先停低，打俾家人商量先俾。",
+  familyRule3:"唔保密：叫我唔好話俾屋企人知，就更加要話俾屋企人知。",
+  familyRule4:"唔用對方俾嘅連結、電話、QR 碼核實；自己開官方 App 或打一向知嘅號碼。",
+  familyCheckLabel:"我嘅查證聯絡人（自己寫低，唔使填入程式）：＿＿＿＿＿＿＿＿　電話：＿＿＿＿＿＿＿＿",
+  familyCopyBtn:"📋 複製俾家人嘅訊息", familyPrintBtn:"🖨️ 列印家人約定卡",
+  familyCopied:"已複製 ✓ 貼去訊息俾家人之前，自己睇一次先。",
+  familyCopyFail:"複製唔到，請自己打字或者列印出嚟俾家人睇。",
+  familyMsg:"家人防騙約定：有人自稱家人急住要錢，先問我哋面對面定嘅暗號，答唔出就收線，再用舊號碼打返俾本人。邊個主動搵我哋要錢，都先停低、打俾家人商量先俾，唔保密。唔肯定打 18222，緊急打 999。（暗號唔好喺訊息寫出嚟）",
   errGeneric:"有啲嘢出錯，唔好擔心，你嘅進度冇唔見。重新整理頁面再試。"
 },
 "zh-Hans": {
@@ -164,6 +175,17 @@ window.I18N = {
   updateAvail:"有新版本 {v} 可以更新。", updateNow:"更新", updateLater:"稍后 7 日", updateSkip:"跳过这个版本",
   catFamily:"假冒家人", catBank:"银行／支付", catGov:"假冒政府", catInvest:"投资",
   catShop:"网购／退款", catAI:"AI 假冒", catDelivery:"速递／客服", catPrize:"奖品／慈善", catJob:"兼职／招聘", catRomance:"交友",
+  familyCardTitle:"家人约定卡（暗号＋两通电话规则）",
+  familyCardLead:"和家人面对面约定，不要在讯息打出暗号。这个程式不会储存你们的暗号——写下规则就够，暗号记在心里。",
+  familyRule1:"暗号：有人自称家人急着要钱，先问暗号；答不出，挂线，再用旧号码打回给本人。",
+  familyRule2:"两通电话规则：谁主动找我、要我给钱，我都先停下，打给家人商量先给。",
+  familyRule3:"不保密：叫我不要告诉家人，就更加要告诉家人。",
+  familyRule4:"不用对方给的链接、电话、二维码核实；自己开官方 App 或打一向知道的号码。",
+  familyCheckLabel:"我的查证联络人（自己写下，不用填入程式）：＿＿＿＿＿＿＿＿　电话：＿＿＿＿＿＿＿＿",
+  familyCopyBtn:"📋 复制给家人的讯息", familyPrintBtn:"🖨️ 列印家人约定卡",
+  familyCopied:"已复制 ✓ 贴去讯息给家人之前，自己看一次先。",
+  familyCopyFail:"复制不到，请自己打字或者列印出来给家人看。",
+  familyMsg:"家人防骗约定：有人自称家人急着要钱，先问我们面对面定的暗号，答不出就挂线，再用旧号码打回给本人。谁主动找我们要钱，都先停下、打给家人商量先给，不保密。不肯定打 18222，紧急打 999。（暗号不要在讯息写出来）",
   errGeneric:"有些事出错，不要担心，你的进度没有不见。重新整理页面再试。"
 },
 "en": {
@@ -247,6 +269,17 @@ window.I18N = {
   updateAvail:"A new version {v} is available.", updateNow:"Update", updateLater:"Later (7 days)", updateSkip:"Skip this version",
   catFamily:"Fake family", catBank:"Bank / payments", catGov:"Fake government", catInvest:"Investment",
   catShop:"Shopping / refunds", catAI:"AI impersonation", catDelivery:"Delivery / support", catPrize:"Prizes / charity", catJob:"Jobs / recruitment", catRomance:"Dating",
+  familyCardTitle:"Family agreement card (code word + two-call rule)",
+  familyCardLead:"Agree in person with family; never type the code word in a message. This app does not store your code word — write down the rule, keep the word in your heads.",
+  familyRule1:"Code word: if someone claiming to be family urgently asks for money, ask for the code word first. No word — hang up and call the person back on their old number.",
+  familyRule2:"Two-call rule: whoever contacts me first and asks for money, I pause and call family to talk it over before paying anything.",
+  familyRule3:"No secrecy: if they tell me not to tell family, that is exactly when I tell family.",
+  familyRule4:"Never verify using links, numbers or QR codes they give me; open the official app myself or call a number I already know.",
+  familyCheckLabel:"My check contact (write it here by hand; do not type it into the app): ____________  Phone: ____________",
+  familyCopyBtn:"📋 Copy a message for family", familyPrintBtn:"🖨️ Print the family agreement card",
+  familyCopied:"Copied ✓ Read it once yourself before pasting it to family.",
+  familyCopyFail:"Copy failed. Please type it yourself or print the card for family.",
+  familyMsg:"Our family anti-scam agreement: if someone claiming to be family urgently asks for money, ask for the code word we agreed in person. No word — hang up and call back on the old number. Whoever contacts us first asking for money, we pause and call family before paying, and we never keep it secret. Unsure? Call 18222. Emergency: 999. (Never write the code word in a message.)",
   errGeneric:"Something went wrong. Do not worry — your progress is safe. Please refresh and try again."
 }
 };

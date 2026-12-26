@@ -1,4 +1,4 @@
-/* ScamDrill HK — 18 fictional scenarios. All names/companies/numbers are made up.
+/* ScamDrill HK — 21 fictional scenarios. All names/companies/numbers are made up.
 Each scenario: 2 steps, 3 options, one safest answer, gentle explanation. */
 window.SCENARIOS = [
 {id:"son-new-number",cat:"catFamily",channel:"channelMsg",level:1,mins:2,rec:true,t:{
@@ -415,4 +415,75 @@ safe:"Hang up and call your grandson on his usual number; ask the family code wo
   flags:["Urgent loan request via social media","Refusing a verification phone call","Money to an unfamiliar account"],
   safe:"Verify by calling your friend's usual number; if unsure, call 18222."}
 }}
+,
+{id:"precise-order-scam",cat:"catShop",channel:"channelCall",level:3,mins:3,rec:true,t:{
+ "zh-Hant":{title:"客服講得出你訂單資料，要你俾保證金",from:"來電（自稱網購平台客服）",
+  msg:"「你好，你上星期訂咗一部電飯煲，訂單尾號 4821，送去你屋企地址。件貨喺倉庫損壞咗，我哋退款俾你，但你要先俾 $500 保證金，或者開螢幕共享俾我幫你操作退款。」佢講得出你買過乜同地址。",
+  steps:[
+   {q:"佢講得出你嘅訂單資料，係咪就代表佢係真客服？",opts:["係，假嘅點會知我買過乜","唔係。資料外洩之後，騙徒可以拎住真資料扮客服；講得出唔等於可信","俾一半保證金試吓先"],ans:1,why:"近年有「精準詐騙」：騙徒用外洩嘅真姓名、訂單、地址扮客服，令人放下戒心。記住：講得出你資料，唔證明佢身份。"},
+   {q:"你會點做？",opts:["開螢幕共享俾佢幫手退款","收線，自己開購物平台官方 App 查訂單同退款狀態；唔好俾保證金、唔好開螢幕共享","跟佢指示撳連結填銀行資料"],ans:1,why:"真退款唔使你先俾保證金，更加唔使開螢幕共享俾陌生人睇你部電話。自己開官方 App 核實，唔肯定打 18222。"}],
+  flags:["講得出你真訂單資料扮客服","退款要先俾保證金","要你開螢幕共享或者撳連結"],
+  safe:"收線，自己開官方 App 查；唔俾保證金、唔開螢幕共享；唔肯定打 18222。"},
+ "zh-Hans":{title:"客服讲得出你订单资料，要你付保证金",from:"来电（自称网购平台客服）",
+  msg:"「你好，你上星期订了一部电饭煲，订单尾号 4821，送去你家里地址。货物在仓库损坏了，我们退款给你，但你要先付 $500 保证金，或者开屏幕共享让我帮你操作退款。」他讲得出你买过什么和地址。",
+  steps:[
+   {q:"他讲得出你的订单资料，是否就代表他是真客服？",opts:["是，假的怎会知道我买过什么","不是。资料外泄之后，骗徒可以拿着真资料扮客服；讲得出不等于可信","先付一半保证金试试"],ans:1,why:"近年有「精准诈骗」：骗徒用外泄的真姓名、订单、地址扮客服，令人放下戒心。记住：讲得出你的资料，不证明他的身份。"},
+   {q:"你会怎么做？",opts:["开屏幕共享让他帮手退款","挂线，自己开购物平台官方 App 查订单和退款状态；不要付保证金、不要开屏幕共享","跟他指示点链接填银行资料"],ans:1,why:"真退款不用你先付保证金，更不用开屏幕共享给陌生人看你的电话。自己开官方 App 核实，不肯定打 18222。"}],
+  flags:["讲得出你真订单资料扮客服","退款要先付保证金","要你开屏幕共享或者点链接"],
+  safe:"挂线，自己开官方 App 查；不付保证金、不开屏幕共享；不肯定打 18222。"},
+ "en":{title:"“Customer service” knows your order and wants a deposit",from:"Call (claiming to be a shopping platform)",
+  msg:"“Hello, you ordered a rice cooker last week, order ending 4821, delivered to your home address. It was damaged in our warehouse. We will refund you, but first pay a $500 deposit, or turn on screen sharing so I can process the refund for you.” They know what you bought and your address.",
+  steps:[
+   {q:"They know your order details. Does that prove they are genuine?",opts:["Yes — a scammer could not know what I bought","No. After data leaks, scammers use real details to pose as customer service; knowing facts does not prove identity","Pay half the deposit to test"],ans:1,why:"“Precision scams” use leaked real names, orders and addresses to lower your guard. Remember: reciting your details does not prove who they are."},
+   {q:"What would you do?",opts:["Turn on screen sharing so they can help with the refund","Hang up and check the order and refund status in the platform's official app yourself; never pay a deposit or share your screen","Follow their link and enter bank details"],ans:1,why:"A genuine refund never needs you to pay a deposit first, and never needs a stranger watching your phone screen. Verify in the official app yourself; if unsure, call 18222."}],
+  flags:["Posing as customer service using your real order details","A deposit demanded before a “refund”","Asked to share your screen or tap a link"],
+  safe:"Hang up and check the official app yourself; never pay a deposit or share your screen; if unsure, call 18222."}
+}},
+{id:"data-breach-second-wave",cat:"catGov",channel:"channelMsg",level:3,mins:3,t:{
+ "zh-Hant":{title:"資料外洩後「重新核實身份」訊息",from:"短訊（自稱機構）",
+  msg:"「由於早前資料外洩，你嘅帳戶需要重新核實。請即按連結輸入身份證號碼同銀行資料，重新綁定帳戶，否則服務會停止。」訊息入面仲寫住你嘅真姓名。",
+  steps:[
+   {q:"訊息寫住你真名，又講資料外洩，你會點做？",opts:["即刻撳連結重新核實，唔好停服務","唔撳連結。外洩之後最常見係「第二浪」假核實；自己開官方 App／打官方熱線問","覆訊息問佢係邊間機構"],ans:1,why:"機構資料外洩之後，騙徒會冒充機構叫你「重新核實／重新綁定」，用真姓名令你信。真機構唔會用短訊連結叫你入身份證同銀行資料。"},
+   {q:"你冇申請過，但收到一次性驗證碼短訊。點做？",opts:["入返去連結度完成核實","唔理佢，唔好俾任何人；有懷疑自己打官方熱線或 18222","打返短訊入面嘅電話問"],ans:1,why:"冇申請過嘅驗證碼，唔使理，更加唔好俾人。核實要用自己搵嘅官方渠道，唔好用訊息俾嘅連結同電話。"}],
+  flags:["用資料外洩做藉口叫你重新核實","短訊連結要身份證同銀行資料","用停止服務催你即刻做"],
+  safe:"唔撳連結，自己開官方 App／打官方熱線核實；驗證碼唔俾任何人；唔肯定打 18222。"},
+ "zh-Hans":{title:"资料外泄后「重新核实身份」讯息",from:"短讯（自称机构）",
+  msg:"「由于早前资料外泄，你的账户需要重新核实。请即按链接输入身份证号码和银行资料，重新绑定账户，否则服务会停止。」讯息里还写着你的真姓名。",
+  steps:[
+   {q:"讯息写着你真名，又讲资料外泄，你会怎么做？",opts:["立刻点链接重新核实，不要停服务","不点链接。外泄之后最常见是「第二浪」假核实；自己开官方 App／打官方热线问","回复讯息问他是哪间机构"],ans:1,why:"机构资料外泄之后，骗徒会冒充机构叫你「重新核实／重新绑定」，用真姓名令你信。真机构不会用短讯链接叫你输入身份证和银行资料。"},
+   {q:"你没有申请过，但收到一次性验证码短讯。怎么做？",opts:["输入去链接完成核实","不理它，不要给任何人；有怀疑自己打官方热线或 18222","打回短讯里的电话问"],ans:1,why:"没有申请过的验证码，不用理，更不要给人。核实要用自己找的官方渠道，不要用讯息给的链接和电话。"}],
+  flags:["用资料外泄做借口叫你重新核实","短讯链接要身份证和银行资料","用停止服务催你立刻做"],
+  safe:"不点链接，自己开官方 App／打官方热线核实；验证码不给任何人；不肯定打 18222。"},
+ "en":{title:"“Re-verify your identity” message after a data breach",from:"SMS (claiming to be an organisation)",
+  msg:"“Due to a recent data breach, your account must be re-verified. Tap the link and enter your ID number and bank details to re-bind your account, or service will stop.” The message even uses your real name.",
+  steps:[
+   {q:"The message uses your real name and mentions a breach. What would you do?",opts:["Tap the link and re-verify before service stops","Don't tap. A “second wave” of fake re-verification is common after breaches; open the official app or call the official hotline yourself","Reply asking which organisation they are"],ans:1,why:"After a breach, scammers pose as the organisation asking you to “re-verify / re-bind”, using your real name to win trust. Genuine organisations do not ask for ID and bank details through SMS links."},
+   {q:"You never applied for anything, but a one-time code arrives by SMS. What now?",opts:["Enter it in the link to finish verifying","Ignore it and give it to no one; if worried, call the official hotline or 18222 yourself","Call the number inside the SMS to ask"],ans:1,why:"A code you never requested needs no action, and must never be given to anyone. Verify through official channels you find yourself, not links or numbers in the message."}],
+  flags:["Using a data breach as the excuse to “re-verify”","SMS link asking for ID and bank details","Threatening to stop service to rush you"],
+  safe:"Never tap the link; verify in the official app or via the official hotline yourself; never share codes; if unsure, call 18222."}
+}},
+{id:"fake-fps-protection",cat:"catBank",channel:"channelMsg",level:3,mins:3,t:{
+ "zh-Hant":{title:"「轉數快買家保障」退款連結",from:"訊息（自稱結算公司客服）",
+  msg:"「你有一筆轉數快交易有問題。我哋係『買家網上安全保障』客服，請按連結同我哋對話，辦理退款同舉報未經授權交易。唔處理，戶口會被限制。」",
+  steps:[
+   {q:"你會點做？",opts:["撳連結同客服對話辦理退款","唔撳。結算公司一般唔會主動搵個別市民辦退款；自己打銀行卡背電話核實","入身份證同銀行戶口資料做實名驗證拎獎勵"],ans:1,why:"假冒結算公司網站會不停換域名，用退款／舉報做餌引你同假客服對話。真有交易問題，搵自己銀行，用卡背電話。"},
+   {q:"假客服叫你開螢幕共享，話幫你睇住戶口。你點做？",opts:["開啦，有人幫手安心啲","唔開，即刻離開。螢幕共享等於俾陌生人睇晒你入密碼同驗證碼","開一陣，唔入密碼就得"],ans:1,why:"螢幕共享會俾對方睇到你嘅密碼、驗證碼同銀行畫面。真銀行同真客服唔會叫你咁做。"}],
+  flags:["自稱結算公司主動辦退款","訊息連結引你同「客服」對話","要你開螢幕共享或入身份證銀行資料"],
+  safe:"唔撳連結、唔開螢幕共享；打銀行卡背電話核實；唔肯定打 18222。"},
+ "zh-Hans":{title:"「转数快买家保障」退款链接",from:"讯息（自称结算公司客服）",
+  msg:"「你有一笔转数快交易有问题。我们是『买家网上安全保障』客服，请按链接和我们对话，办理退款和举报未经授权交易。不处理，账户会被限制。」",
+  steps:[
+   {q:"你会怎么做？",opts:["点链接和客服对话办理退款","不点。结算公司一般不会主动找个别市民办退款；自己打银行卡背电话核实","输入身份证和银行账户资料做实名验证拿奖励"],ans:1,why:"假冒结算公司网站会不停换域名，用退款／举报做饵引你和假客服对话。真有交易问题，找自己银行，用卡背电话。"},
+   {q:"假客服叫你开屏幕共享，说帮你看着账户。你怎么做？",opts:["开吧，有人帮手安心些","不开，立刻离开。屏幕共享等于给陌生人看光你输入密码和验证码","开一会儿，不输入密码就行"],ans:1,why:"屏幕共享会让对方看到你的密码、验证码和银行画面。真银行和真客服不会叫你这样做。"}],
+  flags:["自称结算公司主动办退款","讯息链接引你和「客服」对话","要你开屏幕共享或输入身份证银行资料"],
+  safe:"不点链接、不开屏幕共享；打银行卡背电话核实；不肯定打 18222。"},
+ "en":{title:"“FPS buyer protection” refund link",from:"Message (claiming to be clearing-company support)",
+  msg:"“There is a problem with one of your Faster Payment System (FPS) transactions. We are the ‘Buyer Online Safety Protection’ team. Tap the link to chat with us for a refund and to report an unauthorised transaction. If you do nothing, your account will be restricted.”",
+  steps:[
+   {q:"What would you do?",opts:["Tap the link and chat with support for the refund","Don't tap. The clearing company generally does not contact individual members of the public to arrange refunds; call your bank on the number on your card","Enter your ID and bank account details for “real-name verification” rewards"],ans:1,why:"Fake clearing-company sites keep changing domains, using refunds and reporting as bait to start a chat with fake support. For a real transaction problem, contact your own bank using the number on your card."},
+   {q:"The fake agent asks you to share your screen so they can “watch your account”. What now?",opts:["Share it — help feels safer","Never share; leave at once. Screen sharing lets a stranger watch you enter passwords and codes","Share briefly, just don't type passwords"],ans:1,why:"Screen sharing exposes your passwords, one-time codes and banking screens. A real bank or real support team never asks you to do this."}],
+  flags:["Claiming to be the clearing company arranging a refund","Message link leading to a “support” chat","Asked to share your screen or enter ID and bank details"],
+  safe:"Never tap the link or share your screen; verify via the number on your bank card; if unsure, call 18222."}
+}}
+
 ];

@@ -18,7 +18,7 @@ langs.forEach(l => {
 });
 
 const S = window.SCENARIOS;
-ok(S.length >= 18, 'at least 18 scenarios: ' + S.length);
+ok(S.length >= 21, 'at least 21 scenarios: ' + S.length);
 const ids = new Set();
 const cats = new Set();
 S.forEach(sc => {
@@ -60,9 +60,20 @@ ok(code.includes('18222') && code.includes('999'), 'official helplines present')
 
 // Version consistency
 const version = JSON.parse(fs.readFileSync(path.join(root, 'version.json'), 'utf8'));
-ok(version.version === '1.0.0', 'version.json 1.0.0');
+ok(version.version === '1.1.0', 'version.json 1.1.0');
 ok(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8').includes('VERSION="' + version.version + '"'), 'app VERSION matches');
 ok(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('v' + version.version), 'sw cache version matches');
+
+// v1.1.0: new scenarios + family agreement card (code word never stored, copy only)
+['precise-order-scam','data-breach-second-wave','fake-fps-protection'].forEach(id =>
+  ok(ids.has(id), 'new scenario ' + id));
+langs.forEach(l => {
+  ok(window.I18N[l].familyMsg.includes('18222'), l + ' familyMsg has 18222');
+  ok(window.I18N[l].familyCardLead.length > 20, l + ' familyCardLead');
+});
+ok(code.includes('copyFamily') && code.includes('familyCard'), 'family card wired');
+ok(!/codeWord\s*[:=]/.test(code), 'code word itself is never stored');
+ok(!code.includes('wa.me') && !code.includes('api.whatsapp'), 'no auto-send channel');
 
 // Required files
 ['index.html','manifest.webmanifest','sw.js','version.json','LICENSE','README.md',

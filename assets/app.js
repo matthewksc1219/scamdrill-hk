@@ -1,7 +1,7 @@
-/* ScamDrill HK v1.0.0 — local-only, no account, no tracking, no ads. */
+/* ScamDrill HK v1.1.0 — local-only, no account, no tracking, no ads. */
 (function(){
 "use strict";
-var VERSION="1.0.0";
+var VERSION="1.1.0";
 var LS_KEY="scamdrill-hk-v1";
 var state={lang:"zh-Hant",mode:"simple",font:"normal",contrast:false,motion:true,done:{},filter:"all"};
 try{var saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(saved)state=Object.assign(state,saved);}catch(e){}
@@ -85,6 +85,12 @@ function advancedBlock(){
   h+='<table class="stats"><thead><tr><th>'+esc(t("statsCat"))+'</th><th>'+esc(t("statsDone"))+'</th><th>'+esc(t("statsTotal"))+'</th></tr></thead><tbody>'+rows+'</tbody></table>'
     +'<div class="discuss-card"><h3>'+esc(t("discussTitle"))+'</h3><p class="muted">'+esc(t("discussLead"))+'</p><ul class="flags">'
     +'<li>'+esc(t("discuss1"))+'</li><li>'+esc(t("discuss2"))+'</li><li>'+esc(t("discuss3"))+'</li><li>'+esc(t("discuss4"))+'</li></ul></div>'
+    +'<div class="discuss-card" id="familyCard"><h3>'+esc(t("familyCardTitle"))+'</h3><p class="muted">'+esc(t("familyCardLead"))+'</p><ul class="flags">'
+    +'<li>'+esc(t("familyRule1"))+'</li><li>'+esc(t("familyRule2"))+'</li><li>'+esc(t("familyRule3"))+'</li><li>'+esc(t("familyRule4"))+'</li></ul>'
+    +'<p>'+esc(t("familyCheckLabel"))+'</p>'
+    +'<div class="btn-row no-print"><button type="button" class="btn secondary" id="copyFamily">'+esc(t("familyCopyBtn"))+'</button>'
+    +'<button type="button" class="btn secondary" id="printFamily">'+esc(t("familyPrintBtn"))+'</button></div>'
+    +'<p class="muted" id="copyFamilyMsg" role="status"></p></div>'
     +'<div class="card" id="checklistCard"><h3>'+esc(t("checklistTitle"))+'</h3><ul class="flags">'
     +[1,2,3,4,5,6].map(function(i){return '<li>'+esc(t("check"+i))+'</li>';}).join("")+'</ul></div>'
     +'<div class="btn-row no-print"><button type="button" class="btn secondary" id="printChecklist">'+esc(t("printChecklist"))+'</button>'
@@ -168,7 +174,9 @@ function viewLearn(){
   }
   h+='<section class="card"><h2>'+esc(t("verifyTitle"))+'</h2><ul class="flags">'
     +'<li>'+esc(t("verify1"))+'</li><li>'+esc(t("verify2"))+'</li><li>'+esc(t("verify3"))+'</li><li>'+esc(t("verify4"))+'</li></ul></section>'
-    +'<section class="card"><h2>'+esc(t("familyTitle"))+'</h2><p>'+esc(t("familyD"))+'</p></section>';
+    +'<section class="card"><h2>'+esc(t("familyTitle"))+'</h2><p>'+esc(t("familyD"))+'</p><ul class="flags">'
+    +'<li>'+esc(t("familyRule1"))+'</li><li>'+esc(t("familyRule2"))+'</li><li>'+esc(t("familyRule3"))+'</li></ul>'
+    +'<p class="muted">'+esc(t("familyCardLead"))+'</p></section>';
   return h;
 }
 
@@ -258,6 +266,13 @@ function speak(text){
   speechSynthesis.speak(u);
 }
 
+function fallbackCopy(text,done){
+  try{
+    var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);done(!!ok);
+  }catch(e){done(false);}
+}
 function bind(){
   $all("[data-goto]").forEach(function(b){b.onclick=function(){goto(b.getAttribute("data-goto"));};});
   $all("[data-drill]").forEach(function(b){b.onclick=function(){startDrill(b.getAttribute("data-drill"));};});
@@ -295,6 +310,13 @@ function bind(){
     state.done={};save();render();
     var m=$("#clearMsg");if(m)m.textContent=t("cleared");
   };
+  var cf=$("#copyFamily");if(cf)cf.onclick=function(){
+    var msg=t("familyMsg"), out=$("#copyFamilyMsg");
+    function done(ok){if(out)out.textContent=ok?t("familyCopied"):t("familyCopyFail");announce(out?out.textContent:"");}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){done(true);},function(){fallbackCopy(msg,done);});}
+    else fallbackCopy(msg,done);
+  };
+  var pf=$("#printFamily");if(pf)pf.onclick=function(){window.print();};
   var pc=$("#printChecklist");if(pc)pc.onclick=function(){window.print();};
   var pd=$("#printDiscuss");if(pd)pd.onclick=function(){window.print();};
 }

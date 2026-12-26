@@ -11,15 +11,21 @@ Every scenario is fictional: names, companies and numbers are made up.
 
 ## Features
 
-- **18 fictional scenarios**: family member on a new number, bank SMS link,
+- **21 fictional scenarios**: family member on a new number, bank SMS link,
   fake police "safe account", investment group, shopping-refund code,
   AI face-swap video call, delivery fee, prize handling fee, street charity,
   fake-order part-time job, online-romance investment, fake support app,
   miracle supplement, utility-bill SMS, restaurant QR code, crypto ATM,
-  school-fee message, hacked friend's social account. Two choices each,
+  school-fee message, hacked friend's social account, precision scams
+  (fake support reciting your real order details), second-wave fake
+  re-verification after a data breach, fake FPS buyer-protection refunds.
+  Two choices each,
   with immediate explanation of warning signs and the safe way.
 - **Two modes**: Simple (large text and buttons, few steps) and Advanced for
-  family/facilitators (category stats, discussion cards, printable checklist).
+  family/facilitators (category stats, discussion cards, a family agreement
+  card — code word agreed in person and never stored in the app, two-call
+  rule, copy-a-message-for-family that only copies and never auto-sends —
+  and a printable checklist).
 - **Three languages, instant switch**: Traditional Chinese (Hong Kong,
   default) / Simplified Chinese / English, remembered.
 - **Older-adult / SEN friendly**: three text sizes, high contrast, reduced
